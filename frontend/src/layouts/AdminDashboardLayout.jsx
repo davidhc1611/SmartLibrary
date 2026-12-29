@@ -1,4 +1,5 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import publicAsset from "../utils/publicAsset";
+import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import loanService from "../services/loanService";
@@ -75,7 +76,7 @@ export default function AdminDashboardLayout() {
 
   return <div className="admin-shell">
     <aside className="admin-sidebar">
-      <Link className="admin-brand" to="/admin"><span aria-hidden="true">{libraryProfile?.logoData ? <img src={libraryProfile.logoData} alt="" /> : <img src="/smartlibrary-mark.svg" alt="" />}</span><div><strong>{libraryProfile?.libraryName || "SmartLibrary"}</strong><small>Panel Admin</small></div></Link>
+      <Link className="admin-brand" to="/admin"><span aria-hidden="true">{libraryProfile?.logoData ? <img src={libraryProfile.logoData} alt="" /> : <img src={publicAsset("smartlibrary-mark.svg")} alt="" />}</span><div><strong>{libraryProfile?.libraryName || "SmartLibrary"}</strong><small>Panel Admin</small></div></Link>
       <nav aria-label="Menú de administración">
         <NavLink end to="/admin"><span>▦</span>Dashboard</NavLink>
         <NavLink to="/admin/loans"><span>⇄</span>Solicitudes de Préstamo{pending > 0 && <b>{pending}</b>}</NavLink>
@@ -84,11 +85,11 @@ export default function AdminDashboardLayout() {
         <NavLink to="/admin/loans"><span>▥</span>Estadísticas y Reportes</NavLink>
         <NavLink to="/admin/profile"><span>⚙</span>Perfil y biblioteca</NavLink>
       </nav>
-      <div className="admin-sidebar-bottom"><Link to="/admin/profile" className="admin-current-user"><span>{libraryProfile?.logoData ? <img src={libraryProfile.logoData} alt={`Logo de ${libraryProfile.libraryName || "la biblioteca"}`} /> : <img src="/smartlibrary-mark.svg" alt="Logo SmartLibrary" />}</span><div><strong>{user?.username || "Administrador"}</strong><small>Ver / editar perfil</small></div></Link><button onClick={logout}><span>↪</span>Cerrar sesión</button></div>
+      <div className="admin-sidebar-bottom"><Link to="/admin/profile" className="admin-current-user"><span>{libraryProfile?.logoData ? <img src={libraryProfile.logoData} alt={`Logo de ${libraryProfile.libraryName || "la biblioteca"}`} /> : <img src={publicAsset("smartlibrary-mark.svg")} alt="Logo SmartLibrary" />}</span><div><strong>{user?.username || "Administrador"}</strong><small>Ver / editar perfil</small></div></Link><button onClick={logout}><span>↪</span>Cerrar sesión</button></div>
     </aside>
     <div className="admin-workspace">
       <header className="admin-topbar">
-        <div className="admin-mobile-brand"><img src="/smartlibrary-mark.svg" alt="" /> SmartLibrary</div>
+        <div className="admin-mobile-brand"><img src={publicAsset("smartlibrary-mark.svg")} alt="" /> SmartLibrary</div>
         <div className="admin-top-spacer" />
         <div className="admin-search-wrap">
           <label className="admin-top-search"><span>⌕</span><input aria-label="Buscar libros, usuarios o solicitudes" placeholder="Buscar en el sistema..." value={searchQuery} onChange={event => setSearchQuery(event.target.value)} /></label>

@@ -1,4 +1,5 @@
-﻿import {
+import publicAsset from "../utils/publicAsset";
+import {
     useAuth
 } from "../hooks/useAuth";
 
@@ -20,7 +21,7 @@ function Navbar(){
 
             <div className="navbar-logo">
 
-                <img className="navbar-logo-mark" src="/smartlibrary-mark.svg" alt="" /> SmartLibrary
+                <img className="navbar-logo-mark" src={publicAsset("smartlibrary-mark.svg")} alt="" /> SmartLibrary
 
             </div>
 

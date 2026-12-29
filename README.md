@@ -22,6 +22,10 @@ Abre la aplicación:
 - API / Swagger: http://localhost:8081/swagger-ui.html
 - Bandeja local de correo OTP (Mailpit): http://localhost:8025
 
+### Sitio público en GitHub Pages
+
+El frontend se publica automáticamente al hacer push de cambios en `main` a https://davidhc1611.github.io/SmartLibrary/. GitHub Pages aloja los archivos estáticos de React; no ejecuta el backend Spring Boot ni las bases de datos. Para habilitar inicio de sesión, catálogo dinámico, préstamos y correo, primero despliega el backend y configura la variable de repositorio `VITE_API_URL` con su URL HTTPS. En GitHub, entra a **Settings → Pages** y selecciona **GitHub Actions** como origen de publicación.
+
 ## Crear una cuenta de usuario e iniciar sesión
 
 1. En la web, pulsa **Crear cuenta** o abre http://localhost:5173/registro.

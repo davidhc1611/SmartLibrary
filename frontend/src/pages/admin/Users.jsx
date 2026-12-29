@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import publicAsset from "../../utils/publicAsset";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import userService from "../../services/userService";
 import libraryService from "../../services/libraryService";
@@ -32,7 +33,7 @@ export default function Users() {
           const isAdmin = person.role === "ADMIN";
           const avatarText = (person.fullName || person.username || "U").trim().slice(0, 1).toUpperCase();
           return <tr key={person.id}>
-            <td><span className="admin-user-table-person"><span className="admin-user-table-avatar">{isAdmin && libraryLogo ? <img src={libraryLogo} alt="Logo de SmartLibrary" /> : isAdmin ? <img src="/smartlibrary-mark.svg" alt="Logo de SmartLibrary" /> : avatarText}</span><span>{person.fullName}</span></span></td>
+            <td><span className="admin-user-table-person"><span className="admin-user-table-avatar">{isAdmin && libraryLogo ? <img src={libraryLogo} alt="Logo de SmartLibrary" /> : isAdmin ? <img src={publicAsset("smartlibrary-mark.svg")} alt="Logo de SmartLibrary" /> : avatarText}</span><span>{person.fullName}</span></span></td>
             <td>{person.username}</td><td>{person.email}</td><td>{person.role}</td>
           </tr>;
         })}

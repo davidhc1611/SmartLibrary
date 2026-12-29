@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import publicAsset from "../utils/publicAsset";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import loanService from "../services/loanService";
@@ -16,7 +17,7 @@ export default function Sidebar() {
   }, [user?.role]);
 
   return <aside className="sidebar">
-    <h2 className="sidebar-brand"><img src="/smartlibrary-mark.svg" alt="" />SmartLibrary</h2>
+    <h2 className="sidebar-brand"><img src={publicAsset("smartlibrary-mark.svg")} alt="" />SmartLibrary</h2>
     <ul>
       <li><Link to={user?.role === "ADMIN" ? "/admin" : "/user"}>Inicio</Link></li>
       {user?.role === "ADMIN" && <>

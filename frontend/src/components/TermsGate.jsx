@@ -1,3 +1,4 @@
+import publicAsset from "../utils/publicAsset";
 import { useEffect, useRef, useState } from "react";
 
 const TERMS_VERSION = "1.0";
@@ -47,7 +48,7 @@ export default function TermsGate({ children }) {
     setDecision("review");
   };
 
-  if (decision === "rejected") return <main className="terms-gate terms-gate-blocked"><section className="terms-card terms-blocked-card"><img src="/smartlibrary-mark.svg" alt="" /><h1>Acceso bloqueado</h1><p>Para usar SmartLibrary necesitas aceptar todos los términos y condiciones. Como los rechazaste, el sitio permanece bloqueado.</p><button type="button" className="terms-accept-button" onClick={revisit}>Volver a revisar los términos</button></section></main>;
+  if (decision === "rejected") return <main className="terms-gate terms-gate-blocked"><section className="terms-card terms-blocked-card"><img src={publicAsset("smartlibrary-mark.svg")} alt="" /><h1>Acceso bloqueado</h1><p>Para usar SmartLibrary necesitas aceptar todos los términos y condiciones. Como los rechazaste, el sitio permanece bloqueado.</p><button type="button" className="terms-accept-button" onClick={revisit}>Volver a revisar los términos</button></section></main>;
 
   const onTermsScroll = event => {
     const element = event.currentTarget;
@@ -56,7 +57,7 @@ export default function TermsGate({ children }) {
 
   return <main className="terms-gate">
     <section className="terms-card" role="dialog" aria-modal="true" aria-labelledby="terms-title">
-      <header className="terms-header"><img src="/smartlibrary-mark.svg" alt="" /><div><p>SMARTLIBRARY · VERSIÓN {TERMS_VERSION}</p><h1 id="terms-title">Términos y condiciones</h1></div></header>
+      <header className="terms-header"><img src={publicAsset("smartlibrary-mark.svg")} alt="" /><div><p>SMARTLIBRARY · VERSIÓN {TERMS_VERSION}</p><h1 id="terms-title">Términos y condiciones</h1></div></header>
       <p className="terms-intro">Lee las condiciones para continuar. Debes aceptar todos los términos para acceder al sitio.</p>
       <div className="terms-body" ref={termsBody} onScroll={onTermsScroll}>
         <section><h2>1. Cuenta y acceso</h2><p>Debes proporcionar información correcta al crear tu cuenta y mantener protegidas tus credenciales. La cuenta es personal. SmartLibrary puede solicitar verificación por correo y ofrecer verificación en dos pasos.</p></section>

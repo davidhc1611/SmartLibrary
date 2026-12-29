@@ -29,13 +29,13 @@ import HomePage from "../pages/HomePage";
 import PublicCatalogPage from "../pages/PublicCatalogPage";
 
 function RedirectToLandingSection({ section }) {
-  useEffect(() => { window.location.replace(`/#${section}`); }, [section]);
+  useEffect(() => { window.location.replace(`${import.meta.env.BASE_URL}#${section}`); }, [section]);
   return <p className="section-redirect">Abriendo sección…</p>;
 }
 
 export default function AppRouter() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "") || undefined}>
       <TermsGate>
       <Routes>
         <Route path="/" element={<HomePage />} />

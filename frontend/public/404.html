@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>SmartLibrary</title>
+    <script>
+      const appBase = "/SmartLibrary";
+      const route = window.location.pathname.startsWith(appBase)
+        ? window.location.pathname.slice(appBase.length)
+        : window.location.pathname;
+      const requestedRoute = `${route}${window.location.search}${window.location.hash}`;
+      window.location.replace(`${appBase}/?__ghpages_route=${encodeURIComponent(requestedRoute)}`);
+    </script>
+  </head>
+  <body></body>
+</html>

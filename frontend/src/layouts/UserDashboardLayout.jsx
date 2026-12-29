@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import publicAsset from "../utils/publicAsset";
+import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import loanService from "../services/loanService";
@@ -47,7 +48,7 @@ export default function UserDashboardLayout() {
 
   return <div className="admin-shell user-shell">
     <aside className="admin-sidebar user-sidebar">
-      <Link className="admin-brand" to="/user"><span aria-hidden="true">{profile?.logoData ? <img src={profile.logoData} alt="" /> : <img src="/smartlibrary-mark.svg" alt="" />}</span><div><strong>{profile?.libraryName || "SmartLibrary"}</strong><small>Panel de Usuario</small></div></Link>
+      <Link className="admin-brand" to="/user"><span aria-hidden="true">{profile?.logoData ? <img src={profile.logoData} alt="" /> : <img src={publicAsset("smartlibrary-mark.svg")} alt="" />}</span><div><strong>{profile?.libraryName || "SmartLibrary"}</strong><small>Panel de Usuario</small></div></Link>
       <nav aria-label="Menú de usuario">
         <NavLink end to="/user"><span>⌂</span>Inicio</NavLink>
         <NavLink to="/user/catalog"><span>⌕</span>Explorar Catálogo</NavLink>
@@ -60,7 +61,7 @@ export default function UserDashboardLayout() {
     </aside>
     <div className="admin-workspace">
       <header className="admin-topbar user-topbar">
-        <div className="admin-mobile-brand"><img src="/smartlibrary-mark.svg" alt="" /> {profile?.libraryName || "SmartLibrary"}</div><div className="admin-top-spacer" />
+        <div className="admin-mobile-brand"><img src={publicAsset("smartlibrary-mark.svg")} alt="" /> {profile?.libraryName || "SmartLibrary"}</div><div className="admin-top-spacer" />
         <form className="admin-top-search user-search" onSubmit={submitSearch}><span>⌕</span><input aria-label="Buscar libros o autores" placeholder="Buscar libros, autores..." value={search} onChange={event => setSearch(event.target.value)} /></form>
         <div className="admin-notification-wrap"><button className="admin-notification" onClick={() => setNotificationsOpen(open => !open)} aria-label={`${notificationCount} notificaciones`} aria-expanded={notificationsOpen}>♧{notificationCount > 0 && <b>{notificationCount}</b>}</button>{notificationsOpen && <div className="admin-notification-popover"><header><strong>Actividad de préstamos</strong><span>{notificationCount}</span></header>{notices.slice(0, 5).map(loan => <Link key={loan.id} to="/user/loans" onClick={() => setNotificationsOpen(false)}><span>{loan.status === "PENDIENTE" ? "Solicitud pendiente" : loan.status === "VENCIDO" || daysUntilDue(loan.dueDate) < 0 ? "Préstamo vencido" : "Próximo vencimiento"}</span><small>Préstamo #{loan.id}{loan.dueDate ? ` · vence ${loan.dueDate}` : ""}</small></Link>)}{notificationCount === 0 && <p>No tienes avisos pendientes.</p>}<Link className="admin-notification-all" to="/user/loans" onClick={() => setNotificationsOpen(false)}>Ver mis préstamos →</Link></div>}</div>
         <time className="admin-date" dateTime={date.toISOString()}>▣ {new Intl.DateTimeFormat("es-PE", { day: "2-digit", month: "short", year: "numeric" }).format(date)}</time>

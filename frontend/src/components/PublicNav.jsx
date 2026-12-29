@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import publicAsset from "../utils/publicAsset";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import libraryService from "../services/libraryService";
@@ -14,7 +15,7 @@ export default function PublicNav({ active = "" }) {
   }, []);
 
   return <header className="home-nav site-nav">
-    <Link to="/" className="home-brand"><span className="brand-mark" aria-hidden="true">{library?.logoData ? <img src={library.logoData} alt="" /> : <img src="/smartlibrary-mark.svg" alt="" />}</span><span>{library?.libraryName || "SmartLibrary"}</span></Link>
+    <Link to="/" className="home-brand"><span className="brand-mark" aria-hidden="true">{library?.logoData ? <img src={library.logoData} alt="" /> : <img src={publicAsset("smartlibrary-mark.svg")} alt="" />}</span><span>{library?.libraryName || "SmartLibrary"}</span></Link>
     <nav className="home-nav-links" aria-label="Navegación principal">
       <NavLink className={active === "inicio" ? "active" : ""} to="/">Inicio</NavLink>
       <NavLink className={active === "catalogo" ? "active" : ""} to="/catalogo">Catálogo</NavLink>
