@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="backBlue" x1="156" y1="280" x2="512" y2="820" gradientUnits="userSpaceOnUse"><stop stop-color="#2467E9"/><stop offset="1" stop-color="#15388D"/></linearGradient>
+    <linearGradient id="pageBlue" x1="274" y1="218" x2="510" y2="790" gradientUnits="userSpaceOnUse"><stop stop-color="#5BD7FF"/><stop offset=".52" stop-color="#389BFB"/><stop offset="1" stop-color="#2361DF"/></linearGradient>
+    <linearGradient id="rightPage" x1="513" y1="232" x2="760" y2="780" gradientUnits="userSpaceOnUse"><stop stop-color="#63DAFF"/><stop offset="1" stop-color="#2872EE"/></linearGradient>
+    <linearGradient id="circuit" x1="407" y1="399" x2="658" y2="692" gradientUnits="userSpaceOnUse"><stop stop-color="#69E6FF"/><stop offset="1" stop-color="#3A91F7"/></linearGradient>
+    <radialGradient id="node" cx="30%" cy="25%" r="85%"><stop stop-color="#81ECFF"/><stop offset="1" stop-color="#3A9EFF"/></radialGradient>
+  </defs>
+  <!-- layered covers behind the open pages -->
+  <path d="M510 813C397 722 256 693 120 768V341C258 303 402 359 510 459V813Z" fill="#081947" stroke="#2465DE" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M514 813C627 722 768 693 904 768V341C766 303 622 359 514 459V813Z" fill="#081947" stroke="#2465DE" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M510 795C410 708 300 674 191 693V273C318 251 432 335 510 432V795Z" fill="#0B205C" stroke="#327EF0" stroke-width="19" stroke-linejoin="round"/>
+  <path d="M514 795C614 708 724 674 833 693V273C706 251 592 335 514 432V795Z" fill="#0B205C" stroke="#327EF0" stroke-width="19" stroke-linejoin="round"/>
+  <!-- open book pages -->
+  <path d="M510 786C434 690 353 648 264 626V207C364 220 451 270 510 334V786Z" fill="#10316F" stroke="url(#pageBlue)" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M514 786C590 690 671 648 760 626V207C660 220 573 270 514 334V786Z" fill="#10316F" stroke="url(#rightPage)" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M285 247C360 264 422 300 474 351" stroke="#337ADB" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+  <path d="M739 247C664 264 602 300 550 351" stroke="#337ADB" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+  <!-- connected S circuit across the center fold -->
+  <path d="M512 470C464 438 414 429 397 461C376 500 414 525 470 538C530 552 592 558 594 606C596 649 558 672 512 683" stroke="url(#circuit)" stroke-width="29" stroke-linecap="round"/>
+  <path d="M512 470L645 394" stroke="url(#circuit)" stroke-width="25" stroke-linecap="round"/>
+  <circle cx="512" cy="470" r="38" fill="url(#node)"/>
+  <circle cx="512" cy="592" r="37" fill="url(#node)"/>
+  <circle cx="645" cy="394" r="31" fill="#0D326C" stroke="#63DFFF" stroke-width="16"/>
+</svg>

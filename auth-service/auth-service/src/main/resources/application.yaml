@@ -1,0 +1,72 @@
+spring:
+
+  # ==========================================
+  # MYSQL
+  # ==========================================
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/smartlibrary_auth?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${DB_USER:root}
+    password: ${DB_PASS:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ==========================================
+  # MONGODB
+  # ==========================================
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/smartlibrary_books}
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/smartlibrary_books}
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties.mail.smtp.auth: ${MAIL_SMTP_AUTH:false}
+    properties.mail.smtp.starttls.enable: ${MAIL_SMTP_STARTTLS:false}
+    properties.mail.smtp.starttls.required: ${MAIL_SMTP_STARTTLS:false}
+    properties.mail.smtp.ssl.enable: ${MAIL_SMTP_SSL_ENABLE:false}
+    properties.mail.smtp.connectiontimeout: 5000
+    properties.mail.smtp.timeout: 5000
+    properties.mail.smtp.writetimeout: 5000
+
+  # ==========================================
+  # JPA (MYSQL)
+  # ==========================================
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 1
+
+  # ==========================================
+  # JACKSON
+  # ==========================================
+  jackson:
+    serialization:
+      indent-output: true
+
+server:
+  port: 8081
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  jwt-secret: ${JWT_SECRET:SmartLibraryLocalDevSecretKeyMustBeAtLeast32BytesLong}
+  scheduler-zone: ${APP_TIMEZONE:America/Lima}
+  mail-from: ${MAIL_FROM:}
+
+# ==========================================
+# SWAGGER
+# ==========================================
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+  api-docs:
+    path: /v3/api-docs

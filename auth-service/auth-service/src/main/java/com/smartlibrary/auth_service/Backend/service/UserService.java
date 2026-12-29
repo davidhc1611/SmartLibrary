@@ -1,0 +1,20 @@
+package com.smartlibrary.auth_service.Backend.service;
+
+import com.smartlibrary.auth_service.Backend.entity.User;
+import com.smartlibrary.auth_service.Backend.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository repository;
+
+    public List<User> getAllUsers(){
+        return repository.findAll();
+    }
+
+}
